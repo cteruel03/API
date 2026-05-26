@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Rick and Morty API</title>
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+
+<body>
+
+    <div class="contenidor">
+        <h1>Rick and Morty API</h1>
+
+        <input type="text" id="nom" placeholder="Introdueix el nom del personatge">
+
+        <button onclick="femfetch()">Buscar</button>
+
+        <div id="API"></div>
+    </div>
+
+    <script>
+
+        function femfetch() {
+
+            let nom = document.getElementById("nom").value;
+
+            document.getElementById("API").innerHTML =
+                "<p class='carregant'>Carregant...</p>";
+
+            fetch("https://rickandmortyapi.com/api/character/?name=" + nom)
+
+                .then((res) => res.json())
+
+                .then((data) => {
+
+                    if (data.results && data.results.length > 0) {
+
+                        let personatge = data.results[0];
+
+                        document.getElementById("API").innerHTML =
+                            "<img src='" + personatge.image + "'>" + "<br>"+
+                            "<p><b>Nom:</b> " + personatge.name + "</p>" +
+                            "<p><b>Espècie:</b> " + personatge.species + "</p>" +
+                            "<p><b>Gènere:</b> " + personatge.gender + "</p>" +
+                            "<p><b>Origen:</b> " + personatge.origin.name + "</p>" +
+                            "<p><b>Localització:</b> " + personatge.location.name + "</p>" +
+                            "<p><b>Estat:</b> " + personatge.status + "</p>";
+
+                    } else {
+
+                        document.getElementById("API").innerHTML =
+                            "<p class='error'>No s'ha trobat cap personatge torna a probar</p>";
+                    }
+
+                })
+
+                .catch((error) => {
+
+                    document.getElementById("API").innerHTML =
+                        "<p class='error'>Erros, no s'ha trobat al personatge torna a escriure</p>";
+
+                    console.log(error);
+                });
+        }
+
+    </script>
+
+</body>
+
+</html>
